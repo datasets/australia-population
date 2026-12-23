@@ -4,7 +4,7 @@ Run `python3 scripts/facts.py` to print these again. Retrieved 23 December 2026.
 
 Checked by hand against the ABS release of 17 December 2026: 27,990,860 people at 30 June 2026, annual growth 389,200 (1.4%), natural increase 102,800, net overseas migration 286,400.
 
-New South Wales and Victoria in 1891 with the smallest Aboriginal and Torres Strait Islander estimates added: 1,153,170 + 8,280 = 1,161,450 against 1,158,372 + 900 = 1,159,272.
+New South Wales and Victoria in 1891 with the minimum Aboriginal and Torres Strait Islander estimates added: 1,153,170 + 8,280 = 1,161,450 against 1,158,372 + 900 = 1,159,272.
 
 ```
 first and last 31 December: 859 2025 27788088

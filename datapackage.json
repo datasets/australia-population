@@ -17,7 +17,7 @@
     {
       "name": "CC-BY-4.0",
       "path": "https://creativecommons.org/licenses/by/4.0/",
-      "title": "Creative Commons Attribution 4.0"
+      "title": "Creative Commons Attribution 4.0 (Australian Bureau of Statistics). The minimum estimates by L.R. Smith are his own work, taken from the ABS's table"
     }
   ],
   "sources": [
@@ -226,7 +226,7 @@
           {
             "name": "aboriginal_and_torres_strait_islander_minimum_estimate",
             "type": "integer",
-            "description": "Smallest estimate of the Aboriginal and Torres Strait Islander population, by L.R. Smith, for the 14 years it exists. From 1961 don't add it to population, which already includes Aboriginal and Torres Strait Islander people."
+            "description": "Minimum estimate of the Aboriginal and Torres Strait Islander population, by L.R. Smith, for the 14 years it exists. From 1961 don't add it to population, which already includes Aboriginal and Torres Strait Islander people."
           }
         ],
         "primaryKey": [
@@ -322,7 +322,7 @@
     {
       "path": "data/aboriginal-and-torres-strait-islander-minimum-estimates.csv",
       "name": "minimum-estimates",
-      "title": "Smallest estimates of the Aboriginal and Torres Strait Islander population, 1788 to 1971",
+      "title": "Minimum estimates of the Aboriginal and Torres Strait Islander population, 1788 to 1971",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
@@ -355,7 +355,7 @@
           {
             "name": "minimum_population",
             "type": "integer",
-            "description": "Smallest likely population, estimated by L.R. Smith (1980).",
+            "description": "Minimum population, estimated by L.R. Smith (1980).",
             "constraints": {
               "required": true
             }
@@ -371,8 +371,8 @@
   "views": [
     {
       "name": "counted-population",
-      "title": "Australia's official count went from 859 people in 1788 to 28 million. Until 1961 it left out Aboriginal and Torres Strait Islander people",
-      "description": "The line is the official count at the end of each year. It began with the British colony, so it isn't everyone living in Australia. The dots are the smallest estimates of the Aboriginal and Torres Strait Islander population, by L.R. Smith; other estimates for 1788 are over a million.",
+      "title": "Australia's official count went from 859 people in 1788 to 28 million. Before 1961 it leaves out Aboriginal and Torres Strait Islander people",
+      "description": "The line is the official count at the end of each year. It began with the British colony, so it isn't everyone living in Australia. The dots are minimum estimates of the Aboriginal and Torres Strait Islander population, by L.R. Smith; others for 1788 run from 750,000 to over a million.",
       "resources": [
         "australia-by-year"
       ],
@@ -541,7 +541,7 @@
                 {
                   "field": "minimum",
                   "type": "quantitative",
-                  "title": "Smallest estimate",
+                  "title": "Minimum estimate",
                   "format": ","
                 }
               ]
@@ -553,7 +553,7 @@
                 "filter": "datum.yr === 1861"
               },
               {
-                "calculate": "['Aboriginal and Torres Strait', 'Islander people, smallest estimates']",
+                "calculate": "['Aboriginal and Torres Strait', 'Islander people, minimum estimates']",
                 "as": "lab"
               }
             ],
@@ -709,7 +709,7 @@
     {
       "name": "state-shares",
       "title": "Victoria had the most people in the official count from 1854 to 1891. New South Wales has led ever since, with 31% now",
-      "description": "Each state's share of the official count at the end of the year, for the five largest states. Victoria was counted as part of New South Wales until 1851, and Queensland until 1859. Before 1961 the counts leave out Aboriginal and Torres Strait Islander people, which makes the shares of Queensland and Western Australia too low.",
+      "description": "Each state's share of the official count at the end of the year, for the five largest states. Victoria was counted as part of New South Wales until 1851, and Queensland until 1859. Before 1961 the counts leave out Aboriginal and Torres Strait Islander people, which makes the shares of Queensland, Western Australia and early South Australia too low.",
       "resources": [
         "population-by-state"
       ],
