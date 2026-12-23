@@ -6,10 +6,10 @@ Updated quarterly, after the ABS publishes new estimates. The latest figures are
 
 ## What stands out
 
-- **2023 had the biggest rise on record, about 640,000 people.** That is growth of 2.4%. It has since slowed to 1.4% a year. In 2020, the first year of the pandemic, it was 0.4%.
+- **2023 had the biggest rise on record, about 640,000 people.** That is growth of 2.4%. Growth has since slowed to 1.4% a year.
 - **Most of the growth is now from migration.** In the year to June 2026, 290,000 more people moved to Australia than left, and there were 100,000 more births than deaths.
 - **Victoria had the most people in the official count from 1854 to 1891.** New South Wales has led ever since, and now has 31% of the population to Victoria's 26%. Victoria's count grew more than fivefold from 1851 to 1860, during the gold rush.
-- **Western Australia is growing fastest,** by 2.1% in the year to June 2026. Tasmania grew by 0.5%.
+- **Western Australia is growing fastest,** by 2.1% in the year to June 2026.
 - **In 1828 the colonies had more than three men for each woman.** Women have outnumbered men in Australia every year since 1978.
 
 ## Data
@@ -25,13 +25,13 @@ Updated quarterly, after the ABS publishes new estimates. The latest figures are
 - **The gap can change the ranking.** With Smith's smallest estimates added, New South Wales was already slightly ahead of Victoria in 1891.
 - **The method changed in 1971.** Earlier figures count the people present in Australia. Later ones count the people who usually live there. Don't read the jump in 1971 as growth.
 - **Borders changed.** New South Wales includes Victoria until 1851 and Queensland until 1859. South Australia includes the Northern Territory, and New South Wales the Australian Capital Territory, until 1911.
-- **States don't quite add up to Australia from 1993,** when the total began to include places such as Christmas Island. The gap is under 5,000 people.
+- **States don't quite add up to Australia from 1993,** when the total began to include places such as Christmas Island. The gap is about 5,000 people now.
 - **Births, deaths and migration don't fully explain the change in population before mid-2021,** because the ABS corrects its estimates after each census. Recent figures will be revised too.
 - **The way migrants are counted changed in 2006.** Don't compare migration before and after.
 
 ## Source and licence
 
-Source: Australian Bureau of Statistics, [Historical Population, 2021](https://www.abs.gov.au/statistics/people/population/historical-population/2021) (up to 1980, and Smith's estimates) and [National, state and territory population](https://www.abs.gov.au/statistics/people/population/national-state-and-territory-population/latest-release) (from 1981), retrieved 23 December 2026. The two agree exactly for 1981 to 2020. Smith's estimates are from L.R. Smith, The Aboriginal Population of Australia (Australian National University Press, 1980).
+Source: Australian Bureau of Statistics, [Historical Population, 2021](https://www.abs.gov.au/statistics/people/population/historical-population/2021) (up to 1980, and Smith's estimates) and [National, state and territory population](https://www.abs.gov.au/statistics/people/population/national-state-and-territory-population/latest-release) (from 1981), retrieved 23 December 2026. The two agree exactly for 1981 to 2020. Smith's estimates are from L.R. Smith, The Aboriginal Population of Australia (1980).
 
 Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [ABS says](https://www.abs.gov.au/website-privacy-copyright-and-disclaimer): "All material presented on this website is provided under a Creative Commons Attribution 4.0 International licence", with exceptions such as logos and content supplied by third parties.
 
