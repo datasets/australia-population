@@ -1,0 +1,34 @@
+{
+  "checked": "2026-12-23",
+  "userAgent": "datahub-commons-refresh/1.0 (+https://github.com/datasets)",
+  "files": [
+    {
+      "name": "erp_q.csv",
+      "url": "https://data.api.abs.gov.au/rest/data/ABS,ERP_Q,1.0.0/1.1+2+3.TOT.AUS+1+2+3+4+5+6+7+8.Q",
+      "bytes": 256780,
+      "sha256": "b99b1c7705ea910aca07a51f80ea18f5ded46334ad7a619dc24bd25cb5aec557",
+      "retrieved": "2026-12-23"
+    },
+    {
+      "name": "erp_comp_q.csv",
+      "url": "https://data.api.abs.gov.au/rest/data/ABS,ERP_COMP_Q,1.0.0/1+2+3+6+9+10.AUS+1+2+3+4+5+6+7+8.Q",
+      "bytes": 481952,
+      "sha256": "4748ddcc0f055d1b6645456209a95fae638de62c2452176d0451d2af18cf400c",
+      "retrieved": "2026-12-23"
+    },
+    {
+      "name": "HPDC1.xlsx",
+      "url": "https://www.abs.gov.au/statistics/people/population/historical-population/2021/HPDC1.xlsx",
+      "bytes": 2104198,
+      "sha256": "af4a92267da1f8a2728ce626fa03d671f1d070e1c327ffaa07fbadb829ef0ba1",
+      "retrieved": "2026-12-23"
+    },
+    {
+      "name": "HPDC10.xlsx",
+      "url": "https://www.abs.gov.au/statistics/people/population/historical-population/2021/HPDC10.xlsx",
+      "bytes": 1670583,
+      "sha256": "7d949885d092a9fd04c3e49b143c58e77e9ba67efe9b65a386f8d7586db62a62",
+      "retrieved": "2026-12-23"
+    }
+  ]
+}

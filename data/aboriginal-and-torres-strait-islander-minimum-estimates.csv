@@ -1,0 +1,121 @@
+year,state,state_code,minimum_population
+1788,New South Wales,NSW,48000
+1788,Victoria,VIC,15000
+1788,Queensland,QLD,120000
+1788,South Australia,SA,15000
+1788,Western Australia,WA,62000
+1788,Tasmania,TAS,4500
+1788,Northern Territory,NT,50000
+1788,Australia,AUS,314500
+1861,New South Wales,NSW,16000
+1861,Victoria,VIC,2384
+1861,Queensland,QLD,60000
+1861,South Australia,SA,9000
+1861,Western Australia,WA,44500
+1861,Tasmania,TAS,18
+1861,Northern Territory,NT,48500
+1861,Australia,AUS,180402
+1871,New South Wales,NSW,12000
+1871,Victoria,VIC,1700
+1871,Queensland,QLD,50000
+1871,South Australia,SA,7500
+1871,Western Australia,WA,40000
+1871,Tasmania,TAS,85
+1871,Northern Territory,NT,44000
+1871,Australia,AUS,155285
+1881,New South Wales,NSW,10000
+1881,Victoria,VIC,1200
+1881,Queensland,QLD,40000
+1881,South Australia,SA,6346
+1881,Western Australia,WA,35500
+1881,Tasmania,TAS,120
+1881,Northern Territory,NT,38500
+1881,Australia,AUS,131666
+1891,New South Wales,NSW,8280
+1891,Victoria,VIC,900
+1891,Queensland,QLD,32000
+1891,South Australia,SA,5600
+1891,Western Australia,WA,31000
+1891,Tasmania,TAS,139
+1891,Northern Territory,NT,33000
+1891,Australia,AUS,110919
+1901,New South Wales,NSW,7434
+1901,Victoria,VIC,850
+1901,Queensland,QLD,27500
+1901,South Australia,SA,4888
+1901,Western Australia,WA,26500
+1901,Tasmania,TAS,157
+1901,Northern Territory,NT,27235
+1901,Australia,AUS,94564
+1911,New South Wales,NSW,8650
+1911,Victoria,VIC,1000
+1911,Queensland,QLD,24500
+1911,South Australia,SA,4692
+1911,Western Australia,WA,22498
+1911,Tasmania,TAS,230
+1911,Northern Territory,NT,22000
+1911,Australian Capital Territory,ACT,18
+1911,Australia,AUS,83588
+1921,New South Wales,NSW,9350
+1921,Victoria,VIC,1400
+1921,Queensland,QLD,22500
+1921,South Australia,SA,4598
+1921,Western Australia,WA,19547
+1921,Tasmania,TAS,400
+1921,Northern Territory,NT,17809
+1921,Australian Capital Territory,ACT,33
+1921,Australia,AUS,75604
+1933,New South Wales,NSW,11000
+1933,Victoria,VIC,2000
+1933,Queensland,QLD,22500
+1933,South Australia,SA,4699
+1933,Western Australia,WA,17500
+1933,Tasmania,TAS,675
+1933,Northern Territory,NT,15386
+1933,Australian Capital Territory,ACT,68
+1933,Australia,AUS,73828
+1947,New South Wales,NSW,14500
+1947,Victoria,VIC,3000
+1947,Queensland,QLD,27500
+1947,South Australia,SA,5600
+1947,Western Australia,WA,18250
+1947,Tasmania,TAS,1175
+1947,Northern Territory,NT,16875
+1947,Australian Capital Territory,ACT,100
+1947,Australia,AUS,87000
+1954,New South Wales,NSW,17500
+1954,Victoria,VIC,3800
+1954,Queensland,QLD,32000
+1954,South Australia,SA,6300
+1954,Western Australia,WA,20000
+1954,Tasmania,TAS,1525
+1954,Northern Territory,NT,18750
+1954,Australian Capital Territory,ACT,173
+1954,Australia,AUS,100048
+1961,New South Wales,NSW,21500
+1961,Victoria,VIC,4650
+1961,Queensland,QLD,37500
+1961,South Australia,SA,7200
+1961,Western Australia,WA,22500
+1961,Tasmania,TAS,2000
+1961,Northern Territory,NT,22000
+1961,Australian Capital Territory,ACT,145
+1961,Australia,AUS,117495
+1966,New South Wales,NSW,24500
+1966,Victoria,VIC,5500
+1966,Queensland,QLD,41500
+1966,South Australia,SA,8100
+1966,Western Australia,WA,25000
+1966,Tasmania,TAS,2450
+1966,Northern Territory,NT,25000
+1966,Australian Capital Territory,ACT,169
+1966,Australia,AUS,132219
+1971,New South Wales,NSW,28500
+1971,Victoria,VIC,6371
+1971,Queensland,QLD,46000
+1971,South Australia,SA,9450
+1971,Western Australia,WA,28000
+1971,Tasmania,TAS,3000
+1971,Northern Territory,NT,28500
+1971,Australian Capital Territory,ACT,255
+1971,Australia,AUS,150076

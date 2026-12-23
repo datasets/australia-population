@@ -1,0 +1,917 @@
+{
+  "name": "australia-population",
+  "title": "Australia Population by State and Sex",
+  "description": "Australia's population by state and sex at the end of each year, from the first colonial counts in 1788 to almost 28 million people in 2026, with births, deaths and migration by quarter since 1981.",
+  "keywords": [
+    "australia population",
+    "population by state",
+    "australia population by year",
+    "historical population of australia",
+    "new south wales population",
+    "victoria population",
+    "queensland population",
+    "net overseas migration",
+    "aboriginal and torres strait islander population"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "path": "https://creativecommons.org/licenses/by/4.0/",
+      "title": "Creative Commons Attribution 4.0"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Australian Bureau of Statistics, Historical Population, 2021",
+      "path": "https://www.abs.gov.au/statistics/people/population/historical-population/2021"
+    },
+    {
+      "title": "Australian Bureau of Statistics, National, state and territory population",
+      "path": "https://www.abs.gov.au/statistics/people/population/national-state-and-territory-population/latest-release"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "quarterly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 900,
+    "gate": {
+      "maxKeyLoss": 0,
+      "resources": {
+        "population-by-state": {
+          "minRows": 4942,
+          "key": [
+            "year",
+            "state_code",
+            "sex"
+          ],
+          "dateField": "year"
+        },
+        "australia-by-year": {
+          "minRows": 238,
+          "key": "year",
+          "dateField": "year"
+        },
+        "quarterly-change": {
+          "minRows": 1620,
+          "key": [
+            "quarter_end",
+            "state_code"
+          ],
+          "dateField": "quarter_end"
+        },
+        "minimum-estimates": {
+          "minRows": 120,
+          "key": [
+            "year",
+            "state_code"
+          ]
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "path": "data/population-by-state.csv",
+      "name": "population-by-state",
+      "title": "Population by state and sex, 31 December, since 1788",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year. The count is for 31 December.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "state",
+            "type": "string",
+            "description": "State or territory, or Australia for the total. New South Wales includes Victoria until 1851 and Queensland until 1859.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "state_code",
+            "type": "string",
+            "description": "Short code: NSW, VIC, QLD, SA, WA, TAS, NT, ACT, or AUS for Australia.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "sex",
+            "type": "string",
+            "description": "Persons (everyone counted), Male or Female. Male and Female start in 1796.",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "Persons",
+                "Male",
+                "Female"
+              ]
+            }
+          },
+          {
+            "name": "population",
+            "type": "integer",
+            "description": "People counted or estimated at 31 December.",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "aboriginal_and_torres_strait_islander_people",
+            "type": "string",
+            "description": "Whether the count includes Aboriginal and Torres Strait Islander people: left out up to 1960, included from 1961.",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "left out",
+                "included"
+              ]
+            }
+          },
+          {
+            "name": "method",
+            "type": "string",
+            "description": "people present (everyone in the place at the time, up to 1970) or residents (people who usually live there, from 1971).",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "people present",
+                "residents"
+              ]
+            }
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "description": "Which ABS release the figure is from: Historical Population up to 1980, Quarterly estimates from 1981.",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "Historical Population",
+                "Quarterly estimates"
+              ]
+            }
+          }
+        ],
+        "primaryKey": [
+          "year",
+          "state_code",
+          "sex"
+        ]
+      }
+    },
+    {
+      "path": "data/australia-by-year.csv",
+      "name": "australia-by-year",
+      "title": "Australia, one row a year",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year. The count is for 31 December.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "population",
+            "type": "integer",
+            "description": "People counted or estimated in Australia at 31 December.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "male",
+            "type": "integer",
+            "description": "Men and boys. Blank before 1796."
+          },
+          {
+            "name": "female",
+            "type": "integer",
+            "description": "Women and girls. Blank before 1796."
+          },
+          {
+            "name": "change_in_year",
+            "type": "integer",
+            "description": "Change from the 31 December before, worked out by DataHub. The changes in 1961 and 1971 include changes in who is counted."
+          },
+          {
+            "name": "aboriginal_and_torres_strait_islander_people",
+            "type": "string",
+            "description": "Whether the count includes Aboriginal and Torres Strait Islander people: left out up to 1960, included from 1961.",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "left out",
+                "included"
+              ]
+            }
+          },
+          {
+            "name": "aboriginal_and_torres_strait_islander_minimum_estimate",
+            "type": "integer",
+            "description": "Smallest estimate of the Aboriginal and Torres Strait Islander population, by L.R. Smith, for the 14 years it exists. From 1961 don't add it to population, which already includes Aboriginal and Torres Strait Islander people."
+          }
+        ],
+        "primaryKey": [
+          "year"
+        ]
+      }
+    },
+    {
+      "path": "data/quarterly-change.csv",
+      "name": "quarterly-change",
+      "title": "Population, births, deaths and migration by quarter since 1981",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "quarter_end",
+            "type": "date",
+            "description": "Last day of the quarter.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "state",
+            "type": "string",
+            "description": "State or territory, or Australia for the total.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "state_code",
+            "type": "string",
+            "description": "Short code: NSW, VIC, QLD, SA, WA, TAS, NT, ACT, or AUS for Australia.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "population",
+            "type": "integer",
+            "description": "Residents at the end of the quarter.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "births",
+            "type": "integer",
+            "description": "Births in the quarter, rounded by the ABS to the nearest 100.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "deaths",
+            "type": "integer",
+            "description": "Deaths in the quarter, rounded by the ABS to the nearest 100.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "natural_increase",
+            "type": "integer",
+            "description": "Births less deaths. Rounded to the nearest 100 for Australia.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "net_overseas_migration",
+            "type": "integer",
+            "description": "People who moved to Australia less people who left. Rounded to the nearest 100 for Australia.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "net_interstate_migration",
+            "type": "integer",
+            "description": "People who moved in from other states and territories less people who moved out. Blank for Australia."
+          }
+        ],
+        "primaryKey": [
+          "quarter_end",
+          "state_code"
+        ]
+      }
+    },
+    {
+      "path": "data/aboriginal-and-torres-strait-islander-minimum-estimates.csv",
+      "name": "minimum-estimates",
+      "title": "Smallest estimates of the Aboriginal and Torres Strait Islander population, 1788 to 1971",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year of the estimate.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "state",
+            "type": "string",
+            "description": "State or territory, or Australia for the total. Today's names and borders are used for every year.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "state_code",
+            "type": "string",
+            "description": "Short code: NSW, VIC, QLD, SA, WA, TAS, NT, ACT, or AUS for Australia.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "minimum_population",
+            "type": "integer",
+            "description": "Smallest likely population, estimated by L.R. Smith (1980).",
+            "constraints": {
+              "required": true
+            }
+          }
+        ],
+        "primaryKey": [
+          "year",
+          "state_code"
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "counted-population",
+      "title": "Australia's official count went from 859 people in 1788 to 28 million. Until 1961 it left out Aboriginal and Torres Strait Islander people",
+      "description": "The line is the official count at the end of each year. It began with the British colony, so it isn't everyone living in Australia. The dots are the smallest estimates of the Aboriginal and Torres Strait Islander population, by L.R. Smith; other estimates for 1788 are over a million.",
+      "resources": [
+        "australia-by-year"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 360,
+        "padding": {
+          "left": 5,
+          "top": 10,
+          "bottom": 5,
+          "right": 120
+        },
+        "transform": [
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "calculate": "toNumber(datum.population)",
+            "as": "pop"
+          },
+          {
+            "calculate": "toNumber(datum.aboriginal_and_torres_strait_islander_minimum_estimate)",
+            "as": "minimum"
+          },
+          {
+            "window": [
+              {
+                "op": "max",
+                "field": "yr",
+                "as": "maxyr"
+              }
+            ],
+            "frame": [
+              null,
+              null
+            ]
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "yr",
+            "type": "quantitative",
+            "title": null,
+            "scale": {
+              "zero": false,
+              "nice": false
+            },
+            "axis": {
+              "format": "d",
+              "values": [
+                1788,
+                1820,
+                1860,
+                1900,
+                1940,
+                1961,
+                1980,
+                2000,
+                2020
+              ],
+              "grid": false
+            }
+          }
+        },
+        "layer": [
+          {
+            "transform": [
+              {
+                "filter": "datum.pop > 0"
+              }
+            ],
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2.5,
+              "color": "#111827"
+            },
+            "encoding": {
+              "y": {
+                "field": "pop",
+                "type": "quantitative",
+                "title": "People (log scale: each gridline is ten times the last)",
+                "scale": {
+                  "type": "log",
+                  "domain": [
+                    500,
+                    50000000
+                  ],
+                  "nice": false
+                },
+                "axis": {
+                  "values": [
+                    1000,
+                    10000,
+                    100000,
+                    1000000,
+                    10000000
+                  ],
+                  "format": ","
+                }
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.pop > 0"
+              }
+            ],
+            "mark": {
+              "type": "point",
+              "size": 60,
+              "opacity": 0
+            },
+            "encoding": {
+              "y": {
+                "field": "pop",
+                "type": "quantitative"
+              },
+              "tooltip": [
+                {
+                  "field": "yr",
+                  "type": "quantitative",
+                  "title": "31 December",
+                  "format": "d"
+                },
+                {
+                  "field": "pop",
+                  "type": "quantitative",
+                  "title": "Official count",
+                  "format": ","
+                },
+                {
+                  "field": "aboriginal_and_torres_strait_islander_people",
+                  "title": "Aboriginal and Torres Strait Islander people"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.minimum > 0 && datum.yr < 1961"
+              }
+            ],
+            "mark": {
+              "type": "point",
+              "filled": true,
+              "size": 65,
+              "opacity": 1,
+              "color": "#2563eb"
+            },
+            "encoding": {
+              "y": {
+                "field": "minimum",
+                "type": "quantitative"
+              },
+              "tooltip": [
+                {
+                  "field": "yr",
+                  "type": "quantitative",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "minimum",
+                  "type": "quantitative",
+                  "title": "Smallest estimate",
+                  "format": ","
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr === 1861"
+              },
+              {
+                "calculate": "['Aboriginal and Torres Strait', 'Islander people, smallest estimates']",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": -2,
+              "dy": 58,
+              "fontSize": 12,
+              "fontWeight": 600,
+              "color": "#2563eb"
+            },
+            "encoding": {
+              "y": {
+                "field": "minimum",
+                "type": "quantitative"
+              },
+              "text": {
+                "field": "lab"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr === 1788"
+              },
+              {
+                "calculate": "'At least ' + format(datum.minimum, ',')",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 9,
+              "dy": -1,
+              "fontSize": 12,
+              "fontWeight": 600,
+              "color": "#2563eb"
+            },
+            "encoding": {
+              "y": {
+                "field": "minimum",
+                "type": "quantitative"
+              },
+              "text": {
+                "field": "lab"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr === 1788"
+              },
+              {
+                "calculate": "'Colony: 859 people'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 22,
+              "dy": 4,
+              "fontSize": 12,
+              "fontWeight": 600,
+              "color": "#111827"
+            },
+            "encoding": {
+              "y": {
+                "field": "pop",
+                "type": "quantitative"
+              },
+              "text": {
+                "field": "lab"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr === 1961"
+              }
+            ],
+            "mark": {
+              "type": "rule",
+              "color": "#8b929d",
+              "strokeDash": [
+                4,
+                4
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr === 1961"
+              },
+              {
+                "calculate": "['Aboriginal and Torres', 'Strait Islander people', 'included from 1961']",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 7,
+              "fontSize": 12,
+              "color": "#4b5563"
+            },
+            "encoding": {
+              "y": {
+                "datum": 12000
+              },
+              "text": {
+                "field": "lab"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr === datum.maxyr"
+              },
+              {
+                "calculate": "[format(datum.pop / 1e6, '.1f') + ' million', 'at the end of ' + datum.yr]",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 7,
+              "fontSize": 12,
+              "fontWeight": 600,
+              "color": "#111827"
+            },
+            "encoding": {
+              "y": {
+                "field": "pop",
+                "type": "quantitative"
+              },
+              "text": {
+                "field": "lab"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "state-shares",
+      "title": "Victoria had the most people in the official count from 1854 to 1891. New South Wales has led ever since, with 31% now",
+      "description": "Each state's share of the official count at the end of the year, for the five largest states. Victoria was counted as part of New South Wales until 1851, and Queensland until 1859. Before 1961 the counts leave out Aboriginal and Torres Strait Islander people, which makes the shares of Queensland and Western Australia too low.",
+      "resources": [
+        "population-by-state"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 360,
+        "padding": {
+          "left": 5,
+          "top": 10,
+          "bottom": 5,
+          "right": 150
+        },
+        "transform": [
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "calculate": "toNumber(datum.population)",
+            "as": "pop"
+          },
+          {
+            "filter": "datum.sex === 'Persons' && datum.yr >= 1851"
+          },
+          {
+            "calculate": "datum.state === 'Australia' ? datum.pop : 0",
+            "as": "aus"
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "max",
+                "field": "aus",
+                "as": "total"
+              }
+            ],
+            "groupby": [
+              "yr"
+            ]
+          },
+          {
+            "calculate": "100 * datum.pop / datum.total",
+            "as": "share"
+          },
+          {
+            "filter": "datum.state === 'New South Wales' || datum.state === 'Victoria' || datum.state === 'Queensland' || datum.state === 'Western Australia' || datum.state === 'South Australia'"
+          },
+          {
+            "window": [
+              {
+                "op": "max",
+                "field": "yr",
+                "as": "maxyr"
+              }
+            ],
+            "frame": [
+              null,
+              null
+            ]
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "yr",
+            "type": "quantitative",
+            "title": null,
+            "scale": {
+              "zero": false,
+              "nice": false
+            },
+            "axis": {
+              "format": "d",
+              "values": [
+                1851,
+                1875,
+                1900,
+                1925,
+                1950,
+                1975,
+                2000,
+                2025
+              ],
+              "grid": false
+            }
+          },
+          "y": {
+            "field": "share",
+            "type": "quantitative",
+            "title": "Share of Australia's counted population (%)",
+            "scale": {
+              "domain": [
+                0,
+                50
+              ]
+            },
+            "axis": {
+              "tickCount": 5
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2.5
+            },
+            "encoding": {
+              "color": {
+                "field": "state",
+                "type": "nominal",
+                "scale": {
+                  "domain": [
+                    "New South Wales",
+                    "Victoria",
+                    "Queensland",
+                    "Western Australia",
+                    "South Australia"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#2563eb",
+                    "#8b929d",
+                    "#8b929d",
+                    "#b6bcc6"
+                  ]
+                },
+                "legend": null
+              }
+            }
+          },
+          {
+            "mark": {
+              "type": "point",
+              "size": 50,
+              "opacity": 0
+            },
+            "encoding": {
+              "tooltip": [
+                {
+                  "field": "state",
+                  "title": "State"
+                },
+                {
+                  "field": "yr",
+                  "type": "quantitative",
+                  "title": "31 December",
+                  "format": "d"
+                },
+                {
+                  "field": "share",
+                  "type": "quantitative",
+                  "title": "Share (%)",
+                  "format": ".1f"
+                },
+                {
+                  "field": "pop",
+                  "type": "quantitative",
+                  "title": "People",
+                  "format": ","
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr === datum.maxyr"
+              },
+              {
+                "calculate": "datum.state + ' ' + format(datum.share, '.0f') + '%'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 7,
+              "fontSize": 12,
+              "fontWeight": 600
+            },
+            "encoding": {
+              "text": {
+                "field": "lab"
+              },
+              "color": {
+                "condition": [
+                  {
+                    "test": "datum.state === 'New South Wales'",
+                    "value": "#111827"
+                  },
+                  {
+                    "test": "datum.state === 'Victoria'",
+                    "value": "#2563eb"
+                  }
+                ],
+                "value": "#6b7280"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
