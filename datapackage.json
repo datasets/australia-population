@@ -384,7 +384,7 @@
           "left": 5,
           "top": 10,
           "bottom": 5,
-          "right": 120
+          "right": 8
         },
         "transform": [
           {
@@ -589,8 +589,8 @@
             "mark": {
               "type": "text",
               "align": "left",
-              "dx": 9,
-              "dy": -1,
+              "dx": -2,
+              "dy": -14,
               "fontSize": 12,
               "fontWeight": 600,
               "color": "#2563eb"
@@ -652,36 +652,10 @@
           {
             "transform": [
               {
-                "filter": "datum.yr === 1961"
-              },
-              {
-                "calculate": "['Aboriginal and Torres', 'Strait Islander people', 'included from 1961']",
-                "as": "lab"
-              }
-            ],
-            "mark": {
-              "type": "text",
-              "align": "left",
-              "dx": 7,
-              "fontSize": 12,
-              "color": "#4b5563"
-            },
-            "encoding": {
-              "y": {
-                "datum": 12000
-              },
-              "text": {
-                "field": "lab"
-              }
-            }
-          },
-          {
-            "transform": [
-              {
                 "filter": "datum.yr === datum.maxyr"
               },
               {
-                "calculate": "[format(datum.pop / 1e6, '.1f') + ' million', 'at the end of ' + datum.yr]",
+                "calculate": "[format(datum.pop / 1e6, '.1f') + ' million', 'in ' + datum.yr]",
                 "as": "lab"
               }
             ],
