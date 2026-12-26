@@ -582,15 +582,15 @@
                 "filter": "datum.yr === 1788"
               },
               {
-                "calculate": "'At least ' + format(datum.minimum, ',')",
+                "calculate": "['At least', format(datum.minimum, ',')]",
                 "as": "lab"
               }
             ],
             "mark": {
               "type": "text",
               "align": "left",
-              "dx": -2,
-              "dy": -14,
+              "dx": 2,
+              "dy": -29,
               "fontSize": 12,
               "fontWeight": 600,
               "color": "#2563eb"
@@ -632,21 +632,6 @@
               "text": {
                 "field": "lab"
               }
-            }
-          },
-          {
-            "transform": [
-              {
-                "filter": "datum.yr === 1961"
-              }
-            ],
-            "mark": {
-              "type": "rule",
-              "color": "#8b929d",
-              "strokeDash": [
-                4,
-                4
-              ]
             }
           },
           {
